@@ -14,7 +14,7 @@ before being read, so the final table is never stale (use --no-refresh to build
 only missing tables, or --no-generate to read existing tables only):
   reference     busco_references/scripts/make_summary_tables.py -s <summary_dir>
   isoquant      isoquant_annotator/scripts/make_summary_tables.py <summary_dir>
-  lyric         LyRic_annotator/scripts/make_summary_tables.py [--merged|--joint]
+  lyric         lyric_annotator/scripts/make_summary_tables.py [--merged|--joint]
   geneid        geneid-training/scripts/counting_machine.py -r <results_dir>
 These generators read each module's per-species evaluation outputs; if those
 upstream files are absent too, nothing is written and the source is skipped.
@@ -28,11 +28,11 @@ Sources (relative to the projects root, all optional - missing ones are skipped)
                  key: <Genus_species[_strain]> + a separate taxonID column
   isoquant       isoquant_annotator/summary/general_summary.tsv
                  key: <Genus_species[_strain]>_<taxid>
-  lyric          LyRic_annotator/summary/general_summary.tsv
+  lyric          lyric_annotator/summary/general_summary.tsv
                  key: <Genus_species[_strain]>  (taxid already stripped)
-  lyric_merged   LyRic_annotator/summary/merge_general_summary.tsv
+  lyric_merged   lyric_annotator/summary/merge_general_summary.tsv
                  key: <Genus_species[_strain]>
-  lyric (joint)  LyRic_annotator/summary/joint_summary.tsv
+  lyric (joint)  lyric_annotator/summary/joint_summary.tsv
                  unified table (regular+merged, columns suffixed _regular/_merged);
                  when this file exists it REPLACES the two separate lyric tables
   geneid_<flav>  geneid-training/results/summary/<flav>/general_summary.tsv
@@ -478,9 +478,9 @@ def main():
     parser.add_argument("--reference", default=os.path.join(ROOT, "busco_references", "summary", "general_summary.tsv"),
                         help="base genome/annotation metrics (gene/transcript counts + BUSCO)")
     parser.add_argument("--isoquant", default=os.path.join(ROOT, "isoquant_annotator", "summary", "general_summary.tsv"))
-    parser.add_argument("--lyric", default=os.path.join(ROOT, "LyRic_annotator", "summary", "general_summary.tsv"))
-    parser.add_argument("--lyric-merged", default=os.path.join(ROOT, "LyRic_annotator", "summary", "merge_general_summary.tsv"))
-    parser.add_argument("--lyric-joint", default=os.path.join(ROOT, "LyRic_annotator", "summary", "joint_summary.tsv"),
+    parser.add_argument("--lyric", default=os.path.join(ROOT, "lyric_annotator", "summary", "general_summary.tsv"))
+    parser.add_argument("--lyric-merged", default=os.path.join(ROOT, "lyric_annotator", "summary", "merge_general_summary.tsv"))
+    parser.add_argument("--lyric-joint", default=os.path.join(ROOT, "lyric_annotator", "summary", "joint_summary.tsv"),
                         help="unified LyRic table; when present it replaces --lyric and --lyric-merged")
     parser.add_argument("--geneid-results", default=os.path.join(ROOT, "geneid-training", "results"),
                         help="geneid results dir; reads summary/<flavour>/counts_summary.tsv")
